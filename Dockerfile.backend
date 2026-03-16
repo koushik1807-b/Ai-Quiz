@@ -1,0 +1,29 @@
+# Use Official Python 3.11 Image
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Upgrade pip and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copy backend files
+COPY backend /app/backend
+
+# Copy Config
+COPY config.yml /app/config.yml
+
+# Copy Firebase service account credentials (MUST be present in the directory before building)
+# NOTE: In a real production environment, you should use secret managers rather than copying the key directly.
+COPY serviceAccountKey.json /app/serviceAccountKey.json
+
+# Expose FastAPI Port
+EXPOSE 8000
+
+# Set Python Path so the module imports resolve correctly
+ENV PYTHONPATH="${PYTHONPATH}:/app"
+
+# Command to run the application
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

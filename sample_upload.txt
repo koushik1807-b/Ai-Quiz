@@ -1,0 +1,32 @@
+# Python Basics for SmartQuizzer Testing
+
+## Introduction
+Python is a high-level, interpreted programming language known for its readability and versatility. It was created by Guido van Rossum and released in 1991.
+
+## Key Features
+1. **Readable Syntax**: Python uses indentation to define code blocks, making it clean and easy to read.
+2. **Interpreted**: Code is executed line by line, which aids in debugging.
+3. **Dynamically Typed**: Variable types are determined at runtime.
+4. **Rich Ecosystem**: Extensive libraries for Web Development (Django, FastAPI), Data Science (Pandas, NumPy), and AI (PyTorch, TensorFlow).
+
+## Data Types
+- **Integers**: Whole numbers (e.g., 10, -5).
+- **Floats**: Decimal numbers (e.g., 3.14, -0.01).
+- **Strings**: Text sequences (e.g., "Hello World").
+- **Lists**: Ordered, mutable collections (e.g., [1, 2, 3]).
+- **Dictionaries**: Key-value pairs (e.g., {"name": "Alice", "age": 25}).
+
+## Control Flow
+- **If-Else**: Conditional execution.
+- **Loops**: `for` and `while` loops for iteration.
+
+## Functions
+Functions are defined using the `def` keyword. They promote code reusability.
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+## Conclusion
+Python is an excellent choice for beginners and experts alike due to its simplicity and power.

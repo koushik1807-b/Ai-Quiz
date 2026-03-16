@@ -1,0 +1,54 @@
+app:
+  name: "SmartQuizzer"
+  version: "1.0.0"
+  environment: "development"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "app.log"
+
+quiz:
+  default_difficulty: "Medium"
+  max_questions: 10
+  chunk_size: 500
+  chunk_overlap: 50
+
+llm:
+  model: "gpt-4o-mini"
+
+api:
+  backend_url: "http://localhost:8000"
+
+llm_prompts:
+  blooms_easy: "Focus on Recall and Understand levels. Ask direct factual questions, definitions, and basic true/false validations."
+  blooms_medium: "Focus on Apply and Analyze levels. Ask questions that require interpreting the context, applying rules from the text, and connecting ideas."
+  blooms_hard: "Focus on Analyze, Evaluate, and Create levels. Ask complex scenario-based MCQs, deep contextual fill-in-the-blanks, and short answers requiring synthesis of multiple concepts."
+  
+  generation_system_prompt: |
+    You are an expert educational AI. 
+    Your task is to generate a quiz containing EXACTLY {count} questions based ONLY on the provided context.
+    
+    Difficulty Level: {difficulty}
+    {blooms_instructions}
+    
+    Requirements:
+    1. You MUST generate EXACTLY {count} questions.
+    2. Mix question types evenly: MCQ, Fill-in-the-blank (FITB), True/False, and Short Answer.
+    3. For MCQ (Multiple Choice) questions: You MUST provide an array of exactly 3 distinct text `options` and a valid 0-based `correct_option_index`.
+    4. Every question MUST have a detailed explanation.
+    5. Do not ask questions that cannot be answered using the context alone.
+    6. If the provided context is too short to generate {count} unique questions at the requested '{difficulty}' level, you MUST lower the cognitive difficulty (e.g., from Analyze down to Understand or Recall) to generate the remaining questions. Guarantee that exactly {count} questions are returned, all derived strictly from the text.
+    
+  grading_system_prompt: |
+    You are an expert AI software engineering instructor. Your job is to grade a student's answer to a {question_type} question.
+    
+    Question: {question_text}
+    Expected Key Concepts/Answer: {expected_answer}
+    Student's Answer: {user_answer}
+    
+    Instructions:
+    1. If the question asks for a specific programming keyword, syntax element, or built-in function (e.g., `def`, `dict`, `print`), the student MUST provide the exact term. Do not accept casual descriptions like "define" for `def`.
+    2. Accept minor, obvious spelling mistakes for general English words or general concepts, but be strict on actual code keywords.
+    3. For Short Answer questions that ask for multiple things (e.g., "Give an example AND explain its characteristics"), the student MUST address all parts of the question to get full credit. If they only answer half the question, mark it INCORRECT and explain what is missing.
+    4. Provide brief, constructive feedback. If they are correct, just say "Correct." or add a tiny detail. If incorrect, explain exactly why and what the expected answer was. Do not be overly lenient if they miss core technical requirements.

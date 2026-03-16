@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+firebase-admin
+pydantic
+python-multipart
+python-dotenv
+openai
+requests
+pypdf
+PyYAML
